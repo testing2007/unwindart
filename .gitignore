@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+
+/wordpress/wp-content/*
+!/wordpress/wp-content/themes/
+!/wordpress/wp-content/plugins/
+/wordpress/wp-content/themes/*
+!/wordpress/wp-content/themes/bememora/
+/wordpress/wp-content/plugins/*
+!/wordpress/wp-content/plugins/bememora-core/
