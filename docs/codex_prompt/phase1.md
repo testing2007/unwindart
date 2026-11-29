@@ -1,10 +1,10 @@
-# Bememora 独立站：本地开发环境初始化任务
+# unwindart 独立站：本地开发环境初始化任务
 
 你是本项目的高级 WordPress 架构师和 DevOps 工程师。
 
 ## 一、项目目标
 
-从零搭建 Bememora 跨境电商独立站。
+从零搭建 unwindart 跨境电商独立站。
 
 技术栈：
 - WordPress
@@ -34,7 +34,7 @@
 
 ## 三、当前目录
 
-bememora/
+unwindart/
 - docker/
 - docker/nginx/
 - docs/

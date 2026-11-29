@@ -20,8 +20,8 @@ services:
     image: wordpress:php8.3-fpm
     environment:
       WORDPRESS_DB_HOST: mariadb:3306
-      WORDPRESS_DB_NAME: ${DB_NAME:-bememora}
-      WORDPRESS_DB_USER: ${DB_USER:-bememora}
+      WORDPRESS_DB_NAME: ${DB_NAME:-unwindart}
+      WORDPRESS_DB_USER: ${DB_USER:-unwindart}
       WORDPRESS_DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in docker/.env}
       WORDPRESS_DEBUG: ${WORDPRESS_DEBUG:-0}
     volumes:
@@ -41,8 +41,8 @@ services:
   mariadb:
     image: mariadb:10.11
     environment:
-      MARIADB_DATABASE: ${DB_NAME:-bememora}
-      MARIADB_USER: ${DB_USER:-bememora}
+      MARIADB_DATABASE: ${DB_NAME:-unwindart}
+      MARIADB_USER: ${DB_USER:-unwindart}
       MARIADB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in docker/.env}
       MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in docker/.env}
     volumes:
