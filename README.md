@@ -34,28 +34,6 @@ docker compose ps
 
 浏览器打开 <http://localhost:8080>，按 WordPress 安装向导创建本地站点与管理员。完成后访问 <http://localhost:8080/wp-admin/>，安装并启用 WooCommerce。
 
-## 排查 Docker Desktop 连接失败
-
-如果 `docker compose up -d --wait` 报错找不到 `npipe:////./pipe/dockerDesktopLinuxEngine`，先确认 Docker Desktop 的 Linux 引擎已经启动。这次在 Ubuntu 中运行 `wsl.exe -l -v`，看到 `docker-desktop` 为 `Stopped`。
-
-1. 在 Windows 开始菜单打开 Docker Desktop，或在 PowerShell 运行 `docker desktop start --detach`。等待 Docker Desktop 显示引擎正在运行。
-2. 回到 Ubuntu，执行下面的命令。能输出服务端版本号时，再运行 Compose。启动期间如果报 `/var/run/docker.sock` 不存在，可以稍等片刻重试。如果引擎已经就绪但错误持续，在 Docker Desktop 的 **Settings → Resources → WSL Integration** 中启用 **Ubuntu**，应用设置后重新打开 Ubuntu 终端。
-
-   ```bash
-   docker info --format '{{.ServerVersion}}'
-   ```
-
-3. 从 Ubuntu 启动并核对容器状态。
-
-   ```bash
-   cd ~/projects/unwindart/docker
-   docker compose up -d --wait
-   docker compose ps
-   curl -sSL -o /dev/null -w 'HTTP %{http_code}\n' http://localhost:8080/
-   ```
-
-   Nginx、WordPress、MariaDB 和 Redis 都应显示 `healthy`，HTTP 检查应返回 `200`。首次启动时，在浏览器打开 <http://localhost:8080> 应看到 WordPress 安装向导。
-
 ## 日常操作
 
 从 `docker/` 执行：
@@ -82,6 +60,7 @@ MariaDB 数据和 WordPress 核心分别保存在命名卷中。WordPress 的 `w
 | `docs/architecture.md` | WordPress、WooCommerce、主题和插件职责 |
 | `docs/development-plan.md` | 分阶段开发计划与验收标准 |
 | `docs/deployment.md` | 部署文档（待完善） |
+| [实战问题记录](docs/实战问题记录.md) | Docker Desktop 和 WordPress 本地故障排查 |
 
 ## 代码约定
 

@@ -24,6 +24,8 @@ services:
       WORDPRESS_DB_USER: ${DB_USER:-unwindart}
       WORDPRESS_DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in docker/.env}
       WORDPRESS_DEBUG: ${WORDPRESS_DEBUG:-0}
+      WORDPRESS_CONFIG_EXTRA: |
+        define( 'WP_DEBUG_DISPLAY', false );
     volumes:
       - wordpress:/var/www/html
       - ../wordpress/wp-content:/var/www/html/wp-content

@@ -75,3 +75,28 @@ wordpress/wp-content/
 ## 7. 环境与部署
 
 本地环境按 README 的 Docker Compose 指令运行。生产环境需独立配置 HTTPS、域名、备份恢复、生产数据库、最小权限、安全更新、支付 Webhook、邮件、监控日志和回滚。服务器、支付网关、物流商和多币种方案尚未确定，不预设具体供应商。
+
+## 8. 阶段三接入契约
+
+主题通过 `after_setup_theme` 声明 WooCommerce 支持，通过 `wp_enqueue_scripts` 加载主题样式。基础模板保留 `wp_head()`、`wp_body_open()`、`wp_footer()`。WooCommerce 继续提供商店和商品详情模板。Core 插件声明 WooCommerce 依赖，项目专属功能有实际需求时才注册 Hook 或接口。
+
+| 原型入口 | 阶段四接入点 | 数据来源 |
+| --- | --- | --- |
+| `prototype/unwindart/index.html` | `front-page.php` 和主题组件，使用原生商品查询 | WooCommerce 精选商品、发布商品和 `product_cat` |
+| `prototype/unwindart/collection.html` | 原生商店和商品分类归档，优先调整 Hook 和样式 | 主查询、商品属性、原生目录排序与分页 |
+| `prototype/unwindart/product.html` | 原生商品详情 Hook、图库和可变商品表单 | `WC_Product` 的名称、价格、图片、库存和变体，及原生评价 |
+| 原型购物袋 | WooCommerce 原生购物车、结账与会话 | WooCommerce Store API 或原生表单与区块 |
+
+商品分类使用 `product_cat`，编辑专题使用 `product_tag`，难度与制作时长沿用 `pa_skill_level` 和 `pa_project_time`。盒内清单、操作步骤和需自备材料第一版使用 WooCommerce 商品描述及标准属性。若真实商品数据需要独立字段，由 Core 通过 WooCommerce 商品 CRUD 管理元数据。本阶段无需迁移或创建表。详见 [商品分类与数据规范](product-taxonomy.md)。
+
+| 接口 | 使用边界 |
+| --- | --- |
+| `GET /wp-json/wc/store/v1/products`、`/products/categories` | 公开目录数据。主题优先使用服务端原生查询，前端确需异步加载时可使用这些接口。 |
+| `GET /wp-json/wc/store/v1/cart`、`POST /wp-json/wc/store/v1/cart/add-item` | 当前会话的购物车。同源浏览器写入使用 Store API 返回的 `Nonce`，独立客户端可使用 `Cart-Token`。 |
+| `/wp-json/wc/store/v1/checkout` | 交给 WooCommerce 原生结账区块及支付集成。 |
+| `/wp-json/wc/v3/` | 管理级集成，凭据保存在服务端。 |
+| `/wp-json/unwindart/v1/` | 项目扩展预留命名空间，当前无自定义路由。 |
+
+阶段四接入时，按 [Store API Nonce](https://developer.woocommerce.com/docs/apis/store-api/nonce-tokens/) 和 [Cart Token](https://developer.woocommerce.com/docs/apis/store-api/cart-tokens/) 的要求处理会话。商品价格、可购状态、优惠、税费、运费和订单状态均以 WooCommerce 返回结果为准。涉及订单的后续扩展使用 WooCommerce CRUD，分别在 HPOS 与传统订单存储模式测试。支付、物流、Webhook 和结账回归留到对应功能接入时验证。
+
+阶段三验收检查 PHP 语法、WordPress 识别主题及插件、主题 Hook 和 WooCommerce 原生路由。验收后再把三个原型的 HTML 结构和 Token 拆成主题组件。更新 WooCommerce 后优先回归原生归档、变体、购物车和 Blocks，只有 Hook 无法覆盖的布局才考虑覆盖模板。
